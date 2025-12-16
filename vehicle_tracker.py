@@ -68,7 +68,7 @@ class VehicleTracker:
             return None
         return round(sum(values) / len(values), 2)
 
-    # 🔔 ALERT
+    # ALERT
     def mileage_alert(self, threshold=0.2):
         if len(self.entries) < 2:
             return None
@@ -81,7 +81,7 @@ class VehicleTracker:
 
         return None
 
-    # 📊 Mileage Graph
+    # Mileage Graph
     def mileage_graph(self):
         mileages = [e.mileage for e in self.entries if e.mileage]
         if not mileages:
@@ -94,15 +94,16 @@ class VehicleTracker:
         plt.xlabel("Entry")
         plt.ylabel("Mileage (km/l)")
         plt.grid()
-        plt.savefig("graphs/mileage_graph.png")
+        plt.savefig(f"graphs/{self.vehicle_name}_mileage.png")
         plt.close()
 
-    # 📊 Monthly Expense Graph
+
+    # Monthly Expense Graph
     def monthly_expense_graph(self):
         monthly = defaultdict(float)
 
         for e in self.entries:
-            month = e.date[:7]   # YYYY-MM
+            month = e.date[:7]  
             monthly[month] += e.total_cost
 
         if not monthly:
@@ -114,5 +115,6 @@ class VehicleTracker:
         plt.title("Monthly Fuel Expense")
         plt.xlabel("Month")
         plt.ylabel("Expense")
-        plt.savefig("graphs/monthly_expense.png")
+        plt.savefig(f"graphs/{self.vehicle_name}_monthly_expense.png")
         plt.close()
+
